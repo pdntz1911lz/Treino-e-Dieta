@@ -4,86 +4,13 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Minha Dieta & Treino 💪</title>
-<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
-<style>
-  body {
-    font-family: 'Roboto', sans-serif;
-    margin:0;
-    background: #121212;
-    color: #f5f5f5;
-  }
-  header {
-    background: linear-gradient(90deg, #ff3d00, #ff6e40);
-    padding: 20px;
-    text-align: center;
-    font-size: 28px;
-    font-weight: bold;
-    color: white;
-    box-shadow: 0 4px 10px rgba(0,0,0,0.3);
-  }
-  .container {
-    padding: 20px;
-    max-width: 1000px;
-    margin:auto;
-  }
-  input, button {
-    padding:10px;
-    margin:5px;
-    border-radius:5px;
-    border:none;
-    font-size:16px;
-  }
-  input { width: calc(100% - 30px); }
-  button { cursor:pointer; background:#ff3d00; color:white; font-weight:bold; transition:0.3s; }
-  button:hover { background:#e63900; transform:scale(1.05); }
-  .day-section {
-    margin-bottom:30px;
-    border:1px solid #333;
-    padding:15px;
-    border-radius:10px;
-    background:#1e1e1e;
-    box-shadow: 0 2px 8px rgba(0,0,0,0.3);
-    transition:0.3s;
-  }
-  .day-section:hover { transform:scale(1.02); }
-  h2 { color:#ff6e40; display:flex; align-items:center; gap:10px; }
-  h3 { color:#ff8a50; }
-  ul { list-style:none; padding-left:0; }
-  li {
-    margin-bottom:8px;
-    cursor:pointer;
-    display:flex;
-    align-items:center;
-    gap:10px;
-    padding:5px;
-    border-radius:5px;
-    transition:0.2s;
-  }
-  li:hover { background:#2c2c2c; }
-  .completed { text-decoration: line-through; opacity:0.6; color:#80ff72; }
-  #main-content { display:none; }
-  .progress-bar {
-    background:#333;
-    border-radius:5px;
-    height:15px;
-    width:100%;
-    margin-bottom:10px;
-  }
-  .progress-fill {
-    background:#ff3d00;
-    height:100%;
-    width:0%;
-    border-radius:5px;
-    transition:0.5s;
-  }
-</style>
 </head>
 <body>
 <header>💪 Minha Dieta & Treino</header>
 <div class="container">
 
-  <!-- LOGIN -->
   <div id="login-section">
     <h2><i class="fa fa-user"></i> Login / Cadastro</h2>
     <input type="email" id="email" placeholder="Email">
@@ -93,7 +20,6 @@
     <p id="login-msg"></p>
   </div>
 
-  <!-- CONTEÚDO PRINCIPAL -->
   <div id="main-content">
     <h2><i class="fa fa-smile"></i> Bem-vindo, <span id="user-display"></span>!</h2>
     <button onclick="logout()"><i class="fa fa-arrow-right-from-bracket"></i> Sair</button>
@@ -109,164 +35,6 @@
 
 </div>
 
-<script>
-  // ===== DADOS DE DIETA =====
-  const dietData = {
-    "Segunda": ["Café: 3 ovos mexidos + 1 banana + café sem açúcar",
-                "Almoço: 1 filé grande de frango grelhado + 3 colheres de arroz + feijão + salada",
-                "Lanche: 1 iogurte natural integral + 1 fruta",
-                "Jantar: frango + legumes + 2 colheres de arroz",
-                "Ceia: 2 ovos cozidos"],
-    "Terça": ["Café: 2 ovos + 1 fatia pão integral + café",
-              "Almoço: carne moída magra + arroz + feijão + salada",
-              "Lanche: 1 fruta + 2 ovos cozidos",
-              "Jantar: frango desfiado + batata-doce + salada",
-              "Ceia: iogurte natural com canela"],
-    "Quarta": ["Café: 3 ovos mexidos + 1 colher de aveia + café",
-               "Almoço: peixe grelhado + 3 colheres arroz + legumes + salada",
-               "Lanche: 1 fruta + 1 ovo cozido",
-               "Jantar: peito de frango + legumes refogados + 2 colheres arroz",
-               "Ceia: 2 ovos cozidos"],
-    "Quinta": ["Café: 2 ovos + 1 banana + café sem açúcar",
-               "Almoço: frango grelhado + 2 colheres arroz + feijão + salada",
-               "Lanche: iogurte natural + 1 fruta",
-               "Jantar: frango OU ovo + legumes + salada",
-               "Ceia: chá verde ou camomila"],
-    "Sexta": ["Café: 3 ovos + café sem açúcar",
-              "Almoço: carne moída ou frango + 2 colheres arroz + feijão + salada",
-              "Lanche: fruta + ovo cozido",
-              "Jantar: frango grelhado + salada",
-              "Ceia: iogurte natural"],
-    "Sábado": ["Café: 2 ovos + pão integral + café",
-               "Almoço: peixe ou frango + 2 colheres arroz + legumes + salada",
-               "Lanche: iogurte natural + fruta",
-               "Jantar: omelete com legumes",
-               "Ceia: 2 ovos cozidos"],
-    "Domingo": ["Café: 3 ovos + café",
-                "Almoço: prato normal (arroz, feijão, carne/frango, salada)",
-                "Refeição livre: pizza OU hambúrguer",
-                "Jantar: frango grelhado + salada",
-                "Ceia: chá ou iogurte natural"]
-  };
-
-  // ===== DADOS DE TREINO =====
-  const workoutData = {
-    "Segunda": ["Supino inclinado","Voador","Paralela na máquina","Rosca Scott","Martelo na polia com corda","Anti-braço"],
-    "Terça": ["Panturrilha Smith","Extensora","Agachamento Smith","Passada com halter","Cadeira flexora","Stiff"],
-    "Quarta": ["Puxada alta","Cavalinho","Pulldown","Tríceps Cortez","Tríceps francês com halter","Tríceps testa","Anti-braço"],
-    "Quinta": ["Elevação lateral","Elevação frontal","Crucifixo","20min esteira","20min bicicleta","10min escada"],
-    "Sexta": ["Day Off"],
-    "Sábado": ["Day Off"],
-    "Domingo": ["Day Off"]
-  };
-
-  // ===== LOGIN LOCAL =====
-  function signup() {
-    const email = document.getElementById('email').value;
-    const pass = document.getElementById('password').value;
-    if (!email || !pass) { alert("Preencha email e senha"); return; }
-
-    let users = JSON.parse(localStorage.getItem('users') || "{}");
-    if(users[email]) { alert("Usuário já existe!"); return; }
-    users[email] = { password: pass, dietProgress: {}, workoutProgress: {} };
-    localStorage.setItem('users', JSON.stringify(users));
-    alert("Conta criada com sucesso!");
-  }
-
-  function login() {
-    const email = document.getElementById('email').value;
-    const pass = document.getElementById('password').value;
-    let users = JSON.parse(localStorage.getItem('users') || "{}");
-    if(users[email] && users[email].password === pass) {
-        localStorage.setItem('currentUser', email);
-        showMain(email);
-    } else alert("Email ou senha incorretos");
-  }
-
-  function logout() {
-    localStorage.removeItem('currentUser');
-    location.reload();
-  }
-
-  // ===== MOSTRAR CONTEÚDO =====
-  function showMain(email) {
-    document.getElementById('login-section').style.display = 'none';
-    document.getElementById('main-content').style.display = 'block';
-    document.getElementById('user-display').textContent = email;
-
-    renderDiet(email);
-    renderWorkout(email);
-  }
-
-  function calculateProgress(data, userData, type) {
-    let total = 0, completed = 0;
-    Object.keys(data).forEach(day=>{
-      data[day].forEach((_, idx)=>{
-        total++;
-        if(userData[`${day}-${idx}`]) completed++;
-      });
-    });
-    const percent = total===0?0:Math.round((completed/total)*100);
-    document.getElementById(type + "-progress").style.width = percent + "%";
-  }
-
-  function renderDiet(email) {
-    const section = document.getElementById('diet-section');
-    section.innerHTML = '';
-    let users = JSON.parse(localStorage.getItem('users') || "{}");
-    Object.keys(dietData).forEach(day => {
-      const dayDiv = document.createElement('div');
-      dayDiv.className = 'day-section';
-      dayDiv.innerHTML = `<h3><i class="fa fa-calendar-day"></i> ${day}</h3>`;
-      const ul = document.createElement('ul');
-      dietData[day].forEach((item, index) => {
-        const li = document.createElement('li');
-        li.innerHTML = `<i class="fa fa-circle"></i> ${item}`;
-        if(users[email].dietProgress[`${day}-${index}`]) li.classList.add('completed');
-        li.onclick = () => {
-          li.classList.toggle('completed');
-          users[email].dietProgress[`${day}-${index}`] = li.classList.contains('completed');
-          localStorage.setItem('users', JSON.stringify(users));
-          calculateProgress(dietData, users[email].dietProgress, 'diet');
-        }
-        ul.appendChild(li);
-      });
-      dayDiv.appendChild(ul);
-      section.appendChild(dayDiv);
-    });
-    calculateProgress(dietData, users[email].dietProgress, 'diet');
-  }
-
-  function renderWorkout(email) {
-    const section = document.getElementById('workout-section');
-    section.innerHTML = '';
-    let users = JSON.parse(localStorage.getItem('users') || "{}");
-    Object.keys(workoutData).forEach(day => {
-      const dayDiv = document.createElement('div');
-      dayDiv.className = 'day-section';
-      dayDiv.innerHTML = `<h3><i class="fa fa-calendar-day"></i> ${day}</h3>`;
-      const ul = document.createElement('ul');
-      workoutData[day].forEach((item, index) => {
-        const li = document.createElement('li');
-        li.innerHTML = `<i class="fa fa-circle"></i> ${item}`;
-        if(users[email].workoutProgress[`${day}-${index}`]) li.classList.add('completed');
-        li.onclick = () => {
-          li.classList.toggle('completed');
-          users[email].workoutProgress[`${day}-${index}`] = li.classList.contains('completed');
-          localStorage.setItem('users', JSON.stringify(users));
-          calculateProgress(workoutData, users[email].workoutProgress, 'workout');
-        }
-        ul.appendChild(li);
-      });
-      dayDiv.appendChild(ul);
-      section.appendChild(dayDiv);
-    });
-    calculateProgress(workoutData, users[email].workoutProgress, 'workout');
-  }
-
-  // ===== INICIALIZA SE JÁ ESTIVER LOGADO =====
-  const currentUser = localStorage.getItem('currentUser');
-  if(currentUser) showMain(currentUser);
-</script>
+<script src="js/script.js"></script>
 </body>
 </html>
